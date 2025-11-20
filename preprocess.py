@@ -2,13 +2,14 @@ import pandas as pd
 from datetime import datetime
 
 def preprocess():
-    df = pd.read_csv("sample.csv")
+    df = pd.read_csv("sample.csv", delimiter=';')
+    print(df.info())
     print("Data loading succeed!")
 
     df['total_purchase'] = df['quantity'] * df['price']
     df = df.groupby(['customer_id'], as_index=False).agg(
-        sum_total_purchase=('sum', 'total_purchase'),
-        count_purchase=('count', 'purchasing_date')
+        sum_total_purchase=('total_purchase', 'sum'),
+        count_purchase=('purchasing_date', 'count')
     )
     print("Data aggregation succeed!")
 
