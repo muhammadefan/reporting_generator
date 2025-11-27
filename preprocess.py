@@ -13,9 +13,7 @@ def preprocess():
     )
     print("Data aggregation succeed!")
 
-    timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
-    # output_filename = f"sample_output_{timestamp}.csv"
-    output_filename = f"sample_output.csv"
+    output_filename = "sample_output.csv"
     df.to_csv(output_filename, index=False)
     print("Output saved!")
 
